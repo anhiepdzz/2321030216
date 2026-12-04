@@ -1,0 +1,97 @@
+body {
+    background-color: black;
+    color: white;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+main {
+    flex: 1;
+}
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    align-items: center;
+    background-color: hsl(0, 0%, 13%);
+}
+.danh-sach-muc {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+    padding: 0;
+    align-items: center;
+}
+.lien-ket-muc {
+    text-decoration: none;
+    color: red;
+}
+.muc {
+    padding: 20px 30px;
+    border-radius: 10px;
+}
+.logo {
+    width: 100px;
+}
+.muc:hover {
+    background-color: rgb(228, 15, 44);
+}
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    background-color: #e45d0f;
+    color: white;
+}
+.timkiembl {
+    width: 90%;
+    margin: 30px auto 40px;
+    padding: 30px 20px 35px;
+    background-color: #ec69d0;
+    border-radius: 15px;
+}
+.dsbl {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+.boloc1 {
+    width: 24%;
+}
+.nuttk{
+    margin-top: 15px;
+    padding: 12px 30px;
+}
+.sanpham {
+    width: 90%;
+    margin: 40px auto 50px;
+}
+.tensanpham {
+    margin-bottom: 15px;
+}
+.danhsachsanpham {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+.sanpham1 {
+    width: 24%;
+    height: 200px;
+    padding: 10px;
+    background-color: rgb(224, 141, 166);
+    border-radius: 15px;
+    text-align: center;
+    overflow: hidden;
+}
+footer {
+    background-color: #0c7dfd;
+    color: white;
+    padding: 30px;
+    text-align: left;
+}
+.chan{
+    display: flex;
+    justify-content: flex-start;
+    gap: 25px;
+}
