@@ -1,17 +1,22 @@
 <?php
-    if(isset($_POST['tenDangNhap']) && 
-        isset($_POST['matKhau']) &&
+    $id = $_GET['id'];
+    $sqltaikhoan = "select * from nguoi_dung where id = $id";
+    echo $sqltaikhoan;
+    $ketQua = mysqli_query($conn, $sqltaikhoan);
+    $taiKhoan = mysqli_fetch_assoc($ketQua);
+    if(isset($_POST['tendangnhap']) && 
+        isset($_POST['matkhau']) &&
         isset($_POST['email']) &&
-        isset($_POST['soDienThoai'])){
-            $tenDangNhap = $_POST['tenDangNhap'];
-            $matKhau = $_POST['matKhau'];
+        isset($_POST['sodienthoai'])){
+            $tendangnhap = $_POST['tendangnhap'];
+            $matkhau = $_POST['matkhau'];
             $email = $_POST['email'];
-            $soDienThoai = $_POST['soDienThoai'];
-            if(!empty($tenDangNhap) &&
-            !empty($matKhau) &&
+            $sodienthoai = $_POST['sodienthoai'];
+            if(!empty($tendangnhap) &&
+            !empty($matkhau) &&
             !empty($email) &&
-            !empty($soDienThoai)){
-                $sql = "INSERT INTO `nguoi_dung`(`ten_dang_nhap`, `mat_khau`, `email`, `so_dien_thoai`) VALUES ('$tenDangNhap','$matKhau','$email','$soDienThoai')";
+            !empty($sodienthoai)){
+                $sql = "INSERT INTO `nguoi_dung`(`ten_dang_nhap`, `mat_khau`, `email`, `so_dien_thoai`) VALUES ('$tendangnhap','$matkhau','$email','$sodienthoai')";
 
                 if(mysqli_query($conn, $sql)){
                     header("location: index.php?trang=taikhoan");
@@ -24,7 +29,6 @@
             }
         }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -37,11 +41,11 @@
     <form action="index.php?trang=themtaikhoan" method="POST">
         <div>
             <p>Tên đăng nhập</p>
-            <input name="tenDangNhap" type="text">
+            <input name="tendangnhap" type="text">
         </div>
         <div>
             <p>Mật khẩu</p>
-            <input name="matKhau" type="password">
+            <input name="matkhau" type="password">
         </div>
         <div>
             <p>Email</p>
@@ -49,7 +53,7 @@
         </div>
         <div>
             <p>Số điện thoại</p>
-            <input name="soDienThoai" type="tel">
+            <input name="sodienthoai" type="tel">
         </div>
         <div>
            <button>Thêm</button>

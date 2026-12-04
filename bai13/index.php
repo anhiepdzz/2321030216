@@ -1,9 +1,19 @@
+<?php
+    ob_start(); // để header() trong các file include vẫn chạy
+    session_start();
+    include('connect.php');
+
+    if (!isset($_SESSION['dangnhapthanhcong']) || $_SESSION['dangnhapthanhcong'] != "sucses") {
+        header('location: dangnhap.php');
+        exit;
+    }
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trang chủ</title>
+    <title>Document</title>
     <style>
         body{
             margin: 0px;
@@ -33,18 +43,12 @@
     </style>
 </head>
 <body>
-    <?php
-        session_start();
-        if(!isset($_SESSION['dangNhapThanhCong']) && !$_SESSION['dangNhapThanhCong'] == "sucses"){
-            header('location: dangnhap.php');
-        }
-    ?>
     <nav>
         <ul>
             <li><a href="index.php?trang=taikhoan">Tài khoản</a></li>
             <li><a href="index.php?trang=phim">Phim</a></li>
             <li><a href="index.php?trang=theloai">Thể loại</a></li>
-           <li><a href="index.php?trang=dangxuat">Đăng xuất</a></li>
+            <li><a href="index.php?trang=dangxuat">Đăng xuất</a></li>
         </ul>
     </nav>
     <?php
@@ -59,12 +63,18 @@
                 case "theloai":
                     include("theloai.php");
                     break;
-                case "themtaikhoan":
-                    include("themtaikhoan.php");
-                    break;
                 case "dangxuat":
                     session_destroy();
                     header('location: dangnhap.php');
+                    break;
+                case "themtaikhoan":
+                    include("themtaikhoan.php");
+                    break;
+                case "xoatk":
+                    include("xoatk.php");
+                    break;
+                case "suatk":
+                    include("suatk.php");
                     break;
             } 
         }
